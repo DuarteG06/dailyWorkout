@@ -1,76 +1,85 @@
-// Each slot contains a primary movement and, if needed, a bodyweight swap.
+"use strict";
 const gear = {bar:"Pull-up bar", band:"Long resistance band", loop:"Mini loop band"};
-const reps = "6–12 reps", side = "6–12 per side", hold = "10–20 sec";
+const reps = "8 reps", side = "6 per side", hold = "15 sec";
 const move = (name, dose, cue, pose) => ({name, dose, cue, pose});
 const slot = (equipment, primary, swap) => ({equipment, primary, swap});
 const free = (...args) => slot(null, move(...args));
 const day = (title, ...slots) => ({title, slots});
 const rest = day("Rest day");
+
+// Keep instructions and alternatives together when a move comes back in another week.
+const curls = slot("band",
+  move("Band bicep curls",reps,"Stand on the middle of a light band. Keep elbows by your sides, palms up. Curl your hands toward your shoulders, then lower slowly.","curl"),
+  move("Hand-resisted bicep curls",side,"Keep one elbow by your side, palm up. Curl your hand toward your shoulder while pressing down gently with your other hand. Switch arms.","curl"));
+const rows = slot("band",
+  move("Band rows",reps,"Stand on the band with knees slightly bent. Lean forward from your hips. Pull the ends toward your waist, then lower slowly.","row"),
+  move("Shoulder blade squeezes",reps,"Stand tall and bend your elbows. Pull them back and gently squeeze your shoulder blades together. Hold for two seconds, then relax.","spread"));
+const bar = slot("bar",
+  move("Supported bar hold","10 sec","Use a secure bar you can reach while standing. Hold it with both hands and bend your knees slightly. Keep your feet on the floor to support your weight. If the bar is too high, use the alternative.","pull"),
+  move("Standing arm pulls",reps,"Reach both hands up. Pull your elbows down toward your sides and squeeze your shoulder blades together. Reach up again.","press"));
+const chest = slot("band",
+  move("Band chest press",reps,"Place the band across your upper back, under your arms. Start with hands by your chest. Press straight ahead, then return slowly.","spread"),
+  move("Palm press",hold,"Press your palms together in front of your chest. Keep your shoulders relaxed and breathe normally.","stand"));
+const pullApart = slot("band",
+  move("Band pull-aparts",reps,"Hold a light band in front of your chest with soft elbows. Open your arms out to the sides, then bring them back slowly.","spread"),
+  move("Arm openers",reps,"Reach both arms forward. Open them out to your sides and gently squeeze your shoulder blades. Bring them back together.","spread"));
+const steps = slot("loop",
+  move("Band side steps","6 steps each way","Place the loop above your knees. Bend your knees a little and take small steps sideways. Repeat in the other direction.","stand"),
+  move("Side steps","6 steps each way","Step to the side and bring the other foot beside it. Keep your knees soft. Repeat in the other direction.","stand"));
+const wallPush = free("Wall push-ups",reps,"Put both hands on a wall at chest height. Step back slightly. Bend your elbows to bring your chest toward the wall, then push away.","push");
+const kneePush = free("Knee push-ups","5 reps","Start on hands and knees. Move your hands forward until your body is straight from shoulders to knees. Lower your chest a little and push back up. Use a wall if needed.","push");
+const push = free("Push-ups","5 reps","Place your hands just wider than your shoulders. Keep your body straight as you lower your chest and press back up. Rest your knees on the floor or use a wall to make it easier.","push");
+const circles = free("Arm circles","10 each way","Hold your arms out to the sides. Make small circles forward, then backward. Keep your shoulders relaxed.","spread");
+const slides = free("Wall slides",reps,"Stand with your back against a wall and bend your elbows. Slide your arms up as far as comfortable, then lower them.","press");
+const raises = free("Side arm raises",reps,"Stand with arms by your sides. Raise both arms out to shoulder height, pause, then slowly lower them.","spread");
+const shrugs = free("Shoulder shrugs",reps,"Lift both shoulders toward your ears. Pause for a second, then slowly lower them.","stand");
+
+const squats = free("Squats",reps,"Stand with feet shoulder-width apart. Sit your hips back and bend your knees as far as comfortable. Keep heels down and stand up.","squat");
+const wide = free("Wide squats",reps,"Place your feet a little wider than your shoulders, toes slightly out. Bend your knees in line with your toes, then stand tall.","squat");
+const bridges = free("Glute bridges",reps,"Lie on your back with knees bent and feet flat. Press through your heels to raise your hips. Pause, then lower slowly.","bridge");
+const calves = free("Calf raises","10 reps","Stand tall and hold a wall for balance. Rise onto your toes, pause, then slowly lower your heels.","stand");
+const wallSit = free("Wall sit",hold,"Lean your back against a wall and step your feet forward. Slide down a little and hold with your feet flat. Slide back up.","squat");
+const lunges = free("Reverse lunges",side,"Hold a wall for balance if needed. Step one foot back, bend both knees slightly, then step forward again. Alternate legs.","lunge");
+const legLift = free("Side leg raises",side,"Stand beside a wall for balance. Lift your outside leg out to the side without leaning. Lower it slowly. Switch sides.","stand");
+const heelCurl = free("Standing leg curls",side,"Hold a wall for balance. Bend one knee to lift your heel toward your bottom. Lower slowly and switch legs.","stand");
+const backLift = free("Back leg raises",side,"Stand facing a wall with your hands on it. Lift one leg a little behind you without arching your back. Lower and switch legs.","stand");
+const toes = free("Toe raises","10 reps","Stand with your back against a wall and feet a little forward. Keep heels down as you lift your toes. Lower slowly.","stand");
+const bridgeHold = free("Glute bridge hold",hold,"Lie on your back with knees bent and feet flat. Raise your hips, squeeze your glutes and hold. Lower gently.","bridge");
+
+const crunch = free("Crunches",reps,"Lie on your back with knees bent and feet flat. Reach toward your knees and lift your shoulders slightly. Lower gently without pulling on your neck.","floor");
+const march = free("March in place","20 sec","Stand tall and lift one knee at a time at an easy pace. Let your arms swing naturally.","stand");
+const kneePlank = free("Knee plank",hold,"Rest on your forearms and knees with elbows below shoulders. Keep a straight line from head to knees. Hold and breathe.","front");
+const taps = free("Heel taps",side,"Lie on your back with knees bent, feet flat and arms by your sides. Lift your shoulders a little and reach toward one heel, then the other.","floor");
+const knees = free("Standing knee lifts",side,"Stand tall. Lift one knee toward your chest, pause, then lower it. Alternate sides. Touch a wall for balance if needed.","stand");
+const plank = free("Plank",hold,"Rest on your forearms with elbows below shoulders. Keep your body straight and breathe. Lower your knees if needed.","front");
+const twists = free("Standing twists",side,"Stand with knees soft and arms crossed over your chest. Gently turn your upper body to one side, return to center, then switch sides.","stand");
+const kneeHug = free("Lying knee pulls",side,"Lie on your back with knees bent and feet flat. Bring one knee toward your chest, lower it slowly and switch legs.","tuck");
+const reach = free("Standing side reaches",side,"Stand tall, lift one arm and reach gently over to the opposite side. Return to center and switch sides.","stand");
+const heelSlide = free("Heel slides",side,"Lie on your back with knees bent. Keep your heel on the floor as you slide one leg out, then bring it back. Switch legs.","floor");
+
 const schedule = [
-  day("Upper body",
-    slot("bar",
-      move("Pull-ups","1–5 reps","Grip a secure bar with palms facing away. Draw your shoulders down and pull your elbows toward your ribs. Lower slowly without swinging.","pull"),
-      move("Lying lat pulls",reps,"Lie face down and reach overhead. Lift your hands slightly and draw your elbows toward your ribs. Pause and reach forward again.","prone")),
-    free("Push-ups",reps,"Place hands just wider than your shoulders. Keep your body in a straight line as you lower your chest and press back up. Use a wall for an easier version.","push"),
-    slot("band",
-      move("Band pull-aparts",reps,"Hold the band at chest height with a slight bend in your elbows. Open your arms until the band approaches your chest. Return slowly.","spread"),
-      move("Prone T raises",reps,"Lie face down with your arms out to form a T. Point thumbs up and lift your arms slightly. Lower with control.","prone"))),
-  day("Legs",
-    free("Squats",reps,"Stand with feet about shoulder-width apart. Bend your knees and sit your hips down, keeping your heels grounded. Press through both feet to stand.","squat"),
-    free("Glute bridges",reps,"Lie on your back with knees bent and feet flat. Press through your heels and lift your hips until your body forms a line from shoulders to knees. Lower slowly.","bridge"),
-    free("Standing calf raises",reps,"Stand tall and use a wall for balance if needed. Rise onto the balls of your feet, pause, and slowly lower your heels.","stand")),
+  // Week A
+  day("Upper body",wallPush,curls,circles),
+  day("Legs",squats,calves,bridges),
   rest,
-  day("Upper body & core",
-    slot("band",
-      move("Bent-over band rows",reps,"Stand on the middle of the band. Soften your knees and hinge forward with a neutral back. Pull both ends toward your waist, keeping elbows close. Lower slowly.","row"),
-      move("Elbow presses",reps,"Lie on your back with elbows bent. Press your elbows into the floor to lift your upper back slightly. Keep your head relaxed and lower gently.","floor")),
-    slot("band",
-      move("Band overhead presses",reps,"Stand on a suitable long band with the ends at shoulder height. Keep your ribs down and press both hands overhead. Lower slowly to shoulder height.","press"),
-      move("Wall slides",reps,"Stand with your back against a wall and your elbows bent. Slide your arms upward as far as comfortable without arching your back. Slide back down.","press")),
-    slot("bar",
-      move("Hanging knee raises",reps,"Hang from a secure bar with shoulders engaged. Curl your knees toward your chest, then lower your legs slowly. Keep your body from swinging.","hang"),
-      move("Lying knee tucks",reps,"Lie on your back with knees bent and feet raised. Draw your knees toward your chest. Return slowly, keeping your lower back close to the floor.","tuck"))),
-  day("Legs",
-    free("Reverse lunges",side,"Step backward and bend both knees, keeping the front heel down. Push through the front foot to stand. Alternate legs.","lunge"),
-    slot("band",
-      move("Band good mornings",reps,"Stand on the band and hold the ends at your shoulders, clear of your neck. Keep knees soft and push hips back with a neutral spine. Drive your hips forward to stand.","hinge"),
-      move("Bodyweight hip hinges",reps,"Soften your knees and push your hips back. Keep your back neutral. Stop when you feel a gentle stretch behind your thighs, then stand tall.","hinge")),
-    free("Wall sit",hold,"Place your back against a wall. Walk your feet forward and slide down to a comfortable squat. Hold with knees over ankles, then slide up.","squat")),
-  day("Light core",
-    free("Dead bugs",side,"Lie on your back with hands above shoulders and knees over hips. Extend one leg and the opposite arm while keeping your lower back down. Return and switch sides.","tuck"),
-    free("Side plank","10–20 sec per side","Lie on one side with elbow under shoulder. Lift your hips and hold a straight line. Rest on bent knees for an easier version. Switch sides.","plank"),
-    free("Bird dogs",side,"Start on hands and knees. Reach one arm forward and the opposite leg behind you. Keep hips level, pause, then switch sides.","bird")),
+  day("Back & core",rows,bar,crunch),
+  day("Legs",lunges,legLift,wallSit),
+  day("Light core",knees,kneePlank,taps),
   rest,
-  day("Upper body",
-    slot("bar",
-      move("Chin-ups","1–5 reps","Hold a secure bar with palms facing you, hands about shoulder-width apart. Pull your elbows down until your chin clears the bar. Lower under control.","pull"),
-      move("Self-resisted pulldowns",side,"Reach one arm overhead. Press the other hand gently against that forearm as you pull your elbow down toward your side. Return slowly and switch arms.","press")),
-    free("Pike push-ups",reps,"Place hands and feet on the floor and lift your hips into an inverted V. Bend your elbows to bring your head toward the floor. Press back up. Start with a short range.","pike"),
-    free("Prone Y raises",reps,"Lie face down with arms reaching diagonally forward in a Y. Turn thumbs up, lift arms a little, then lower without lifting your chest.","prone")),
-  day("Legs",
-    free("Split squats",side,"Start in a staggered stance. Bend both knees and lower straight down. Push through your front foot to rise. Complete both sides.","lunge"),
-    free("Single-leg glute bridges",side,"Lie on your back with one foot planted and the other leg raised. Drive through the planted heel to lift your hips evenly. Lower slowly, then switch.","bridge"),
-    slot("loop",
-      move("Lateral band walks","6–12 steps each way","Place the loop above your knees. Bend slightly at hips and knees. Take controlled sideways steps with toes forward and tension in the band. Repeat the other way.","spread"),
-      move("Side-lying leg raises",side,"Lie on one side with hips stacked. Keep your top leg straight and lift it without rolling backward. Lower slowly and switch sides.","plank"))),
+  // Week B
+  day("Upper body",chest,pullApart,shrugs),
+  day("Legs",wide,steps,toes),
   rest,
-  day("Upper body",
-    slot("band",
-      move("Single-arm band rows",side,"Step on the band and hinge forward. Pull one end toward your hip without twisting your trunk. Lower with control and repeat on the other side.","row"),
-      move("Self-resisted rows",side,"Reach one arm forward. Use your other hand at the wrist to resist as you pull your elbow back. Return slowly and switch arms.","row")),
-    slot("band",
-      move("Band chest presses",reps,"Pass the band across your upper back and under your arms. Hold both ends near your chest, press straight forward, then return slowly.","spread"),
-      move("Palm press hold",hold,"Bring your palms together in front of your chest with elbows out. Press your hands firmly together, breathing normally. Relax after the hold.","stand")),
-    slot("band",
-      move("Band curls",reps,"Stand on the middle of the band. Hold the ends with palms facing forward. Keep elbows against your sides and curl your hands toward your shoulders. Lower slowly.","curl"),
-      move("Self-resisted curls",side,"Keep one elbow at your side. Curl that forearm upward while gently pressing down with the other hand. Lower slowly, then switch arms.","curl"))),
-  day("Legs",
-    free("Lateral lunges",side,"Take a wide step sideways and sit back into the stepping hip. Keep the opposite leg straight and both feet planted. Push back to the middle.","lunge"),
-    free("Single-leg hip hinges",side,"Stand on one leg with a soft knee. Hinge forward as your free leg reaches behind you. Keep hips level and use a wall for balance as needed.","hinge"),
-    free("Single-leg calf raises",side,"Use a wall for balance. Lift one foot and rise onto the ball of the standing foot. Pause and lower slowly. Repeat on the other side.","stand")),
-  day("Light core",
-    free("Heel taps",side,"Lie on your back with knees bent and feet flat. Lift your shoulders slightly. Reach sideways toward one heel, return to center, then alternate sides.","floor"),
-    free("Bent-knee hollow hold",hold,"Lie on your back with knees tucked and arms reaching toward your feet. Press your lower back into the floor and lift your shoulders slightly. Hold and breathe.","tuck"),
-    free("Slow cross-body mountain climbers",side,"Start in a high plank. Slowly bring one knee toward the opposite elbow without twisting your hips. Step back and alternate.","push")),
+  day("Arms & chest",kneePush,curls,slides),
+  day("Legs",heelCurl,backLift,bridgeHold),
+  day("Light core",march,plank,twists),
+  rest,
+  // Week C
+  day("Upper body",rows,push,raises),
+  day("Legs",steps,calves,wallSit),
+  rest,
+  day("Arms & back",curls,bar,pullApart),
+  day("Legs",squats,heelCurl,legLift),
+  day("Light core",reach,heelSlide,kneeHug),
   rest
 ];

@@ -7,10 +7,10 @@
   <meta name="description" content="Three home exercises for the day, with equipment-free swaps and scheduled rest days.">
   <title>Daily Workout</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="plan.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="plan.js?v=2"></script>
   <script defer src="landscape.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
   <header><div class="wrap bar">
@@ -23,6 +23,11 @@
     <nav aria-label="Workout calendar">
       <div class="bar calendar">
         <h2 id="month"></h2>
+        <div id="rotation" role="group" aria-label="Training week">
+          <button>Week A</button>
+          <button>Week B</button>
+          <button>Week C</button>
+        </div>
         <div class="controls">
           <button id="prev" aria-label="Previous week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button id="today">Today</button>
@@ -41,8 +46,10 @@
           <div id="subtitle"></div>
         </div>
       </div>
-      <div class="bar section"><h2 id="heading"></h2><div id="context"></div></div>
-      <div id="list"></div>
+      <div id="workout" hidden>
+        <h2 id="heading"></h2>
+        <div id="list"></div>
+      </div>
     </section>
   </main>
   <dialog aria-labelledby="modalTitle">
