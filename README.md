@@ -10,6 +10,12 @@ A mobile-first home workout calendar. Open it for three exercises on training da
 - The three-week plan repeats from Monday, 28 December 2026 (week A). Everyone on the same local calendar date gets the same exercise slots.
 - The app checks for a date change at local midnight and when the page becomes active. Only equipment preferences are stored locally. There are no workout logs, accounts, trackers or external services.
 
+## Daily mobility
+
+Tap **Mobility** beside Equipment to open a five-minute routine. Tap any of the five exercises to expand its instructions. Close with the × button, Escape or a downward swipe from the heading on mobile.
+
+The routine follows the selected date in Workout and today’s local date in Challenge. The three-day cycle in `mobility.js` starts with upper body on 1 January 2027, followed by lower body, then spine and posterior chain. It continues through rest days and across calendar years. Mobility is separate from challenge totals.
+
 ## New Year’s Challenge
 
 [Open today’s challenge](https://workout.coolship.dev/#challenge). The challenge is a separate workout. It follows the device’s local date even when the regular calendar is showing another day. Before 1 January 2027, it previews Day 1. The count resets each January and includes leap days.

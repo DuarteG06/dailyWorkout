@@ -157,7 +157,8 @@ input:checked:before {transform:translateX(20px);background:#121215}
 @media (prefers-reduced-motion:reduce) {* {transition:none!important}}
 
 /* The two views share the equipment picker and date-aware landscape. */
-header .bar {display:grid;grid-template-columns:1fr auto 1fr}
+header .bar {display:grid;grid-template-columns:1fr auto 1fr;column-gap:10px}
+header h1 {justify-self:start}
 #equipment {justify-self:end}
 #views {display:flex;align-items:center;gap:3px;padding:4px;border-radius:22px;background:#1f1f22}
 #views a {display:flex;align-items:center;justify-content:center;flex:1;gap:6px;min-height:36px;border-radius:20px;padding:0 20px;font-size:.94rem;font-weight:600;letter-spacing:-.02em;color:#c5c5ce;text-decoration:none}
@@ -204,3 +205,64 @@ header .bar {display:grid;grid-template-columns:1fr auto 1fr}
   .goalList .entry:has(+.switch-move) .label {margin-right:195px}
   .goalList .switch-move {right:126px}
 }
+
+/* Mobility is a utility beside Equipment, shared by both modes. */
+:root {--aqua:#72ebd9}
+.tools {justify-self:end;display:flex;align-items:center;gap:8px}
+#mobility {background:#14322f;color:var(--aqua);padding:0 15px;min-height:40px;font-size:.93rem;font-weight:600;gap:6px}
+#mobility svg,.routine-label svg {width:21px;height:21px;stroke-width:2.2}
+#mobility:hover {background:#1b4641}
+@media (max-width:479px), (min-width:801px) and (max-width:935px) {
+  .tools #equipment {padding:0;min-width:40px;height:40px}
+  .tools #equipment span {display:none}
+}
+@media (max-width:640px) {
+  .tools {gap:6px}
+  #mobility {font-size:.84rem;padding:0 11px;gap:4px}
+}
+@media (max-width:365px) {
+  header h1 {font-size:1rem;gap:5px}
+  h1 img {height:24px;width:24px}
+  #mobility {padding:0 8px}
+  .tools {gap:4px}
+}
+dialog:has(#mobilityPanel) {width:min(480px,95%);overscroll-behavior:contain}
+#mobilityHead {margin-bottom:20px}
+.routine-label {display:flex;align-items:center;gap:7px;color:var(--aqua);font-size:.87rem;font-weight:600}
+#mobilityPanel #modalTitle {margin:12px 0 6px;line-height:1.13}
+.routine-meta {font-size:.92rem;color:#c1c1c9}
+.mobility-moves {border-radius:18px;background:#2c2c30;overflow:hidden}
+.mobility-moves details+details {border-top:1px solid #414145}
+.mobility-moves summary {
+  display:flex;align-items:center;gap:10px;padding:14px 15px;min-height:66px;
+  list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent
+}
+.mobility-moves summary::-webkit-details-marker {display:none}
+.mobility-moves summary:focus-visible {outline-color:var(--aqua);outline-offset:-3px}
+.move-name {flex:1;font-weight:600;letter-spacing:-.02em;line-height:1.22}
+.move-name small {display:block;margin-top:3px;color:#b9b9c3;font-size:.81rem;font-weight:400;letter-spacing:0}
+.dose {font-size:.87rem;line-height:1.3;font-weight:550;color:var(--aqua);text-align:right}
+.disclosure {width:16px;height:16px;color:#bcbcc4;transition:transform .15s}
+.mobility-moves details[open] .disclosure {transform:rotate(180deg);color:var(--aqua)}
+#mobilityPanel details p {font-size:.94rem;line-height:1.5;color:#e3e3ea;margin:0;padding:0 16px 16px}
+#mobilityPanel .mobility-tip {font-size:.85rem;line-height:1.4;margin:16px 0 0;color:#b9b9c3}
+@media (hover:hover) {
+  .mobility-moves summary:hover {background:#343439}
+}
+@media (max-width:640px) {
+  dialog:has(#mobilityPanel) {width:100%;max-width:100%;margin:auto 0 0;border-radius:26px 26px 0 0;max-height:92dvh}
+  .sheet:has(#mobilityPanel) {padding:0 16px calc(22px + env(safe-area-inset-bottom))}
+  #mobilityHead {padding:10px 4px 0;touch-action:none;user-select:none;-webkit-user-select:none;margin-bottom:16px}
+  #mobilityHead:before {content:"";display:block;width:40px;height:5px;border-radius:4px;background:#636369;margin:0 auto 13px}
+  #mobilityPanel #modalTitle {font-size:1.45rem;margin-top:10px}
+  .routine-meta {font-size:.85rem}
+  .mobility-moves summary {gap:8px;padding:12px;min-height:62px}
+  .move-name {font-size:.95rem}
+  .dose {font-size:.8rem}
+  #mobilityPanel details p {padding:0 12px 14px}
+}
+@media (max-width:360px) {
+  .mobility-moves summary {gap:5px}
+  .dose {max-width:68px}
+}
+@media (prefers-reduced-motion:reduce) {.disclosure {transition:none}}
