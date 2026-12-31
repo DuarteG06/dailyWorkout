@@ -2,6 +2,15 @@
 const $ = id => document.getElementById(id);
 const arrow = '<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
 const poses = {
+  dip:[18,7,"M4 23h10M6 23v12M18 13l-1 12 12 1 4 9h3M18 13l-8 3 2 7"],
+  hang:[21,11,"M6 4h28M11 5l2 10 8 3 7-4 2-9M21 17l-2 11 11-2 2 9M19 28l7 2 1 6"],
+  prone:[7,15,"M3 10l10 12 12 1 11-9M5 31h30"],
+  bird:[10,13,"M3 19l20 2 13-4M14 20l-2 12M23 21l3 10h8"],
+  tap:[7,12,"M12 16l21 10 2 5M12 16l-2 15H6M15 17l6 7-10-4"],
+  pike:[8,23,"M11 20l9-10 14 21M11 20l3 6-9 5M4 35h32"],
+  side:[7,15,"M11 19l23 10M11 19l-2 12h-5M11 19l5-14"],
+  climb:[7,12,"M12 16l12 5 10 10M12 16l-2 15H6M24 21l-8 4 7 6"],
+  raise:[6,23,"M11 26h12l7-19M12 26l6 3M5 33h30"],
   front:[7,15,"M12 19l21 8 2 4M12 19l-1 12H5M4 35h32"],
   pull:[20,11,"M5 4h30M9 5l3 11 8 2 8-2 3-11M20 17v9l-3 10m3-10 3 10"],
   row:[29,9,"M24 13l-11 8 5 7-6 8M13 21l-2 7-4 8M24 13l-7 2 8 7M7 36h7l11-14"],
@@ -31,7 +40,7 @@ const indexOfDay = d => ((d - epoch) % schedule.length + schedule.length) % sche
 const format = (d, options) => new Date(d * DAY).toLocaleDateString("en-US",{timeZone:"UTC", ...options});
 const fullDate = d => format(d,{dateStyle:"full"});
 let current = localDay(), selected = current, theme = 0;
-const available = {bar:true,band:true,loop:true};
+const available = {bar:true,band:true,loop:true,chair:false};
 const prefKey = "dailyWorkout.gear.v1";
 try {
   const prefs = JSON.parse(localStorage.getItem(prefKey));
@@ -85,7 +94,7 @@ function openSheet(html) {
 $("close").onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal) modal.close()};
 modal.onclose=()=>{if(opener?.isConnected) opener.focus()};
-const shortGear = {bar:"Pull-up bar",band:"Band",loop:"Mini loop"};
+const shortGear = {bar:"Pull-up bar",band:"Band",loop:"Mini loop",chair:"Chair"};
 const swapIcon = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg>';
 // One-off changes affect only this date in the open tab, never equipment preferences.
 const overrides = new Map();
@@ -94,7 +103,8 @@ function exerciseFor(slot,i) {
   return alternate ? slot.swap : slot.primary;
 }
 function swapText(slot,m) {
-  return m===slot.primary ? "No equipment" : "Use "+shortGear[slot.equipment].toLowerCase();
+  if (m===slot.primary) return "No equipment";
+  return slot.equipment==="chair" ? "Try chair dips" : "Use "+shortGear[slot.equipment].toLowerCase();
 }
 function swapMove(slot,i) {
   overrides.set(selected+":"+i,exerciseFor(slot,i)===slot.primary);
@@ -103,9 +113,11 @@ function swapMove(slot,i) {
 function showExercise(slot,i) {
   const m=exerciseFor(slot,i);
   const other=m===slot.primary ? slot.swap : slot.primary;
+  const swapLabel = other && (slot.equipment==="chair" && other===slot.primary
+    ? "Try chair dips" : swapText(slot,m)+"<br>"+other.name);
   openSheet(`${tile(m,i)}<h2 id="modalTitle">${m.name}</h2>${details(m,slot)}
     <p class="instruction">${m.cue}</p>
-    ${other ? '<button id="swap">'+swapIcon+swapText(slot,m)+' · '+other.name+'</button>' : ""}`);
+    ${other ? '<button id="swap">'+swapIcon+'<span>'+swapLabel+'</span></button>' : ""}`);
   if(other) $("swap").onclick=()=>{
     swapMove(slot,i);
     opener=$("list").children[i].querySelector(".entry");
@@ -146,7 +158,7 @@ $("equipment").onclick=()=>{
   const options=Object.entries(gear).map(([id,label])=>
     `<label class="choice">${label}<input type="checkbox" role="switch" name="${id}" ${available[id]?"checked":""}></label>`).join("");
   openSheet(`<h2 id="modalTitle">Equipment</h2>
-    <p>Choose what you have. Leave an item off to get bodyweight alternatives.</p>
+    <p>Turn off any item to use bodyweight exercises. Chair dips are optional. Skip them if you have shoulder problems.</p>
     <form><div class="choices">${options}</div><button class="primary">Done</button></form>`);
   modal.querySelector("form").onsubmit=e=>{
     e.preventDefault();
