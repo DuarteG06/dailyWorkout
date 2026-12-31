@@ -7,20 +7,25 @@
   <meta name="description" content="Three home exercises for the day, with equipment-free swaps and scheduled rest days.">
   <title>Daily Workout</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="plan.js?v=3"></script>
-  <script defer src="landscape.js"></script>
-  <script defer src="app.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script defer src="plan.js?v=4"></script>
+  <script defer src="landscape.js?v=4"></script>
+  <script defer src="challenge.js?v=4"></script>
+  <script defer src="app.js?v=4"></script>
 </head>
 <body>
   <header><div class="wrap bar">
     <h1><img src="icon.svg" alt="" width="34" height="34">Daily Workout</h1>
+    <nav id="views" aria-label="Workout mode">
+      <a href="#" id="standardLink" aria-current="page">Workout</a>
+      <a href="#challenge" id="challengeLink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5c0 5-3 8-6 8S6 13 6 8zM6 5H2v2c0 3 2 5 5 5M18 5h4v2c0 3-2 5-5 5M12 16v5m-4 0h8"/></svg>Challenge</a>
+    </nav>
     <button id="equipment" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Equipment
     </button>
   </div></header>
   <main class="wrap">
-    <nav aria-label="Workout calendar">
+    <nav id="calendar" aria-label="Workout calendar">
       <div class="bar calendar">
         <h2 id="month"></h2>
         <div id="rotation" role="group" aria-label="Training week">
@@ -38,6 +43,10 @@
     </nav>
     <noscript>Turn on JavaScript to see the workout for your local date.</noscript>
     <section aria-live="polite" aria-atomic="true">
+      <div id="challengeTop" hidden>
+        <h2>New Year’s Challenge</h2>
+        <p id="challengeDate"></p>
+      </div>
       <div id="hero">
         <canvas aria-hidden="true"></canvas>
         <div class="caption">
@@ -49,6 +58,18 @@
       <div id="workout" hidden>
         <h2 id="heading"></h2>
         <div id="list"></div>
+      </div>
+      <div id="dailyGoal" hidden>
+        <p id="goalNote"></p>
+        <div id="strengthBlock">
+          <h2 id="goalHeading"></h2>
+          <div class="goalList" id="strengthList"></div>
+        </div>
+        <div id="easyBlock">
+          <h2>Easy finish</h2>
+          <div class="goalList" id="easyList"></div>
+        </div>
+        <p id="goalTip"></p>
       </div>
     </section>
   </main>

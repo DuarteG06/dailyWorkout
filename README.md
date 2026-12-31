@@ -10,7 +10,23 @@ A mobile-first home workout calendar. Open it for three exercises on training da
 - The three-week plan repeats from Monday, 28 December 2026 (week A). Everyone on the same local calendar date gets the same exercise slots.
 - The app checks for a date change at local midnight and when the page becomes active. Only equipment preferences are stored locally. There are no workout logs, accounts, trackers or external services.
 
+## New Year’s Challenge
+
+[Open today’s challenge](https://workout.coolship.dev/#challenge). The challenge is a separate workout. It follows the device’s local date even when the regular calendar is showing another day. Before 1 January 2027, it previews Day 1. The count resets each January and includes leap days.
+
+- Each training date targets its day number in the year. One repetition, one second held or one easy step or tap counts as one. Alternate sides on one-sided moves and count each side once. All quantities are daily totals, so you can break them into smaller sets.
+- Strength work rotates across the week. Each of three strength exercises gets at most 20 counts. The rest goes to easy movement. For example, 1 March 2027 is Day 60 with 20 push-ups, 20 squats and 20 crunches.
+- Wednesday and Sunday replace reps with 6,000 steps including everyday walking. Resume at the next calendar day’s number without catching up on skipped reps.
+- On Thursdays you can swap a dead hang for a floor hold. The high plank has an optional feet-supported planche lean for experienced participants. The challenge only uses the pull-up bar preference. It records no progress.
+- These targets are rules for the game, not personalized training recommendations. Reduce volume or rest when needed. Stop for pain. Avoid adding the challenge on top of a demanding workout for the same muscles.
+
+The daily targets and rest-day step goal are defined in `challenge.js`.
+
 ## Exercise references
+
+- [Mayo Clinic on strength training and rest](https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/weight-training/art-20045842)
+- [Dead hang technique](https://www.healthline.com/health/fitness-exercise/dead-hang) and [GMB’s planche progressions](https://gmb.io/planche/)
+
 
 - [Cleveland Clinic on calisthenics](https://health.clevelandclinic.org/calisthenics) and [pull-ups](https://health.clevelandclinic.org/pull-ups)
 - [American Council on Exercise bodyweight library](https://www.acefitness.org/resources/everyone/exercise-library/equipment/no-equipment/)

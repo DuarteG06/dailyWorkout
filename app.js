@@ -2,6 +2,9 @@
 const $ = id => document.getElementById(id);
 const arrow = '<svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
 const poses = {
+  walk:[22,6,"M21 12l-4 11 8 5 2 8M17 23l-5 9-6 2M21 12l-8 2-4 6M21 12l6 7 6-1"],
+  deadHang:[20,15,"M5 4h30M12 5l2 11 6 4 6-4 2-11M20 20v7l-3 10m3-10 3 10"],
+  lean:[6,14,"M11 18l19 5 6 8M11 18l7 13h-5M4 35h32"],
   dip:[18,7,"M4 23h10M6 23v12M18 13l-1 12 12 1 4 9h3M18 13l-8 3 2 7"],
   hang:[21,11,"M6 4h28M11 5l2 10 8 3 7-4 2-9M21 17l-2 11 11-2 2 9M19 28l7 2 1 6"],
   prone:[7,15,"M3 10l10 12 12 1 11-9M5 31h30"],
@@ -165,11 +168,81 @@ $("equipment").onclick=()=>{
     for(const input of modal.querySelectorAll("input")) available[input.name]=input.checked;
     try { localStorage.setItem(prefKey,JSON.stringify(available)) } catch { /* Keep in memory. */ }
     overrides.clear();
+    challengeSwaps.clear();
     modal.close();
     render();
   };
 };
+const challengeSwaps = new Set();
+const trophy = $("challengeLink").querySelector("svg").outerHTML;
+function goalList(container, items) {
+  container.replaceChildren();
+  items.forEach((item,i)=>{
+    const row=document.createElement("div");
+    row.className="exercise";
+    const b=document.createElement("button");
+    b.className="entry";
+    b.setAttribute("aria-haspopup","dialog");
+    const unit=item.timed ? "sec" : (item.unit || "rep")+(item.count===1?"":"s");
+    const total=item.count+" "+unit;
+    const hint=item.alternating ? "Total, alternating sides" : item.timed ? "Hold" : "";
+    b.innerHTML=`${tile(item,i)}<span class="label"><strong>${item.name}</strong>${hint ? '<span class="meta">'+hint+'</span>' : ''}</span><b class="amount">${total}</b>${arrow}`;
+    b.onclick=()=>openSheet(`${tile(item,i)}<h2 id="modalTitle">${item.name}</h2>
+      <span class="meta">${total} total${item.timed ? " · 1 second counts as 1 rep" : ""}</span>
+      <p class="instruction">${item.cue}</p>${item.alternating?"<p>Count each side as one rep. Alternate sides until you reach the total.</p>":""}`);
+    row.append(b);
+    if(item.key){
+      const swap=document.createElement("button");
+      swap.className="switch-move";
+      swap.innerHTML=swapIcon+item.action;
+      swap.onclick=()=>{
+        if(challengeSwaps.has(item.key)) challengeSwaps.delete(item.key);
+        else challengeSwaps.add(item.key);
+        renderChallenge();
+        container.children[i].querySelector(".switch-move").focus({preventScroll:true});
+      };
+      row.append(swap);
+    }
+    container.append(row);
+  });
+}
+function renderChallenge(){
+  const target=challengeFor(current,available.bar,challengeSwaps);
+  const {number,days,steps,preview,strength,easy}=target;
+  const timed=strength.some(move=>move.timed);
+  $("challengeDate").textContent=(preview?"Starts ":"")+fullDate(target.date);
+  $("date").innerHTML=trophy+(preview?"Preview · ":"")+"Day "+number+" of "+days;
+  $("focus").textContent=steps ? steps.toLocaleString("en-US")+" steps" : number+(number===1?" rep":" reps");
+  $("subtitle").textContent=steps ? "Active rest · Easy walking" : target.focus;
+  $("goalNote").textContent=steps ? "Count your usual walking toward today’s steps. No reps to make up." :
+    timed ? "Each second you hold counts as one rep. Split the time into short holds." :
+    number===1 ? "One rep to start the year." : "Split the total into sets whenever you like.";
+  $("strengthBlock").hidden=!strength.length;
+  $("easyBlock").hidden=!easy.length;
+  if (easy.length) $("goalNote").textContent += " Each easy step or tap adds one rep.";
+  $("goalHeading").textContent=preview?"Day 1":easy.length?"Strength":"Today’s exercises";
+  goalList($("strengthList"),strength);
+  goalList($("easyList"),easy);
+  $("goalTip").textContent=steps ? "Walk at a comfortable pace and take breaks as needed." :
+    "Use this as your workout for the day. Scale down if tired and stop if anything hurts.";
+  $("hero").classList.toggle("rest",Boolean(steps));
+  theme=steps?0:4;
+  paint();
+}
 function render() {
+  const challenge=location.hash==="#challenge";
+  const active=challenge?"challengeLink":"standardLink";
+  for(const key of ["standardLink","challengeLink"]){
+    if(key===active) $(key).setAttribute("aria-current","page");
+    else $(key).removeAttribute("aria-current");
+  }
+  $("calendar").hidden=challenge;
+  $("challengeTop").hidden=$("dailyGoal").hidden=!challenge;
+  if(challenge){
+    $("workout").hidden=true;
+    renderChallenge();
+    return;
+  }
   renderWeek();
   const index=indexOfDay(selected);
   const plan=schedule[index], resting=!plan.slots.length;
@@ -196,6 +269,7 @@ function syncDate() {
   const now=new Date(), d=localDay(now);
   if(current!==d) {
     if(modal.open && !modal.querySelector("form")) modal.close();
+    challengeSwaps.clear();
     current=d;
     select(d);
   }
@@ -203,6 +277,12 @@ function syncDate() {
   clearTimeout(timer);
   timer=setTimeout(syncDate,Math.min(60000,midnight-now+30));
 }
+window.addEventListener("hashchange",()=>{
+  if(modal.open) modal.close();
+  syncDate();
+  render();
+  window.scrollTo(0,0);
+});
 window.addEventListener("pageshow",syncDate);
 window.addEventListener("focus",syncDate);
 document.addEventListener("visibilitychange",syncDate);
