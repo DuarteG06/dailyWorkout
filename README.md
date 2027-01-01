@@ -14,7 +14,7 @@ A mobile-first home workout calendar. Open it for three exercises on training da
 
 Tap **Mobility** beside Equipment to open a five-minute routine. Tap any of the five exercises to expand its instructions. Close with the × button, Escape or a downward swipe from the heading on mobile.
 
-The routine follows the selected date in Workout and today’s local date in Challenge. The three-day cycle in `mobility.js` starts with upper body on 1 January 2027, followed by lower body, then spine and posterior chain. It continues through rest days and across calendar years. Mobility is separate from challenge totals.
+Mobility follows the selected date in Workout and today’s local date in Challenge. The weekly schedule in `mobility.js` covers upper body on Monday and Thursday, lower body on Tuesday and Friday, and spine and posterior chain on Wednesday and Saturday. On Sunday the button opens a rest message. The challenge still calls for 6,000 steps on Wednesday and Sunday.
 
 ## New Year’s Challenge
 

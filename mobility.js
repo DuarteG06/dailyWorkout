@@ -1,6 +1,6 @@
 "use strict";
 
-// Mobility follows its own uninterrupted three-day cycle, including rest days.
+// Repeat A, B and C from Monday through Saturday. Sunday is off.
 const mobilityDays = [
   {
     title: "Upper body",
@@ -50,9 +50,9 @@ const mobilityDays = [
 ];
 
 function mobilityFor(date) {
-  const offset = date - Date.UTC(2027, 0, 1) / DAY;
-  const length = mobilityDays.length;
-  const index = ((offset % length) + length) % length;
+  const weekday = indexOfDay(date) % 7; // Monday is 0 in the workout calendar.
+  if (weekday === 6) return null;
+  const index = weekday % mobilityDays.length;
   return { ...mobilityDays[index], letter: "ABC"[index] };
 }
 
@@ -84,6 +84,17 @@ $("mobility").onclick = () => {
   const routine = mobilityFor(date);
   const label = format(date,{weekday:"short", month:"short", day:"numeric"});
   const icon = $("mobility").querySelector("svg").outerHTML;
+  if (!routine) {
+    openSheet(`<div id="mobilityPanel">
+      <div id="mobilityHead">
+        <div class="routine-label">${icon}Mobility · ${label}</div>
+        <h2 id="modalTitle">Rest day</h2>
+        <div class="routine-meta">Enjoy your day off.</div>
+      </div>
+    </div>`);
+    enableSheetDrag($("mobilityHead"));
+    return;
+  }
   const rows = routine.moves.map(([name,area,dose,cue]) => `
     <details name="mobilityExercise">
       <summary>
