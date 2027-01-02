@@ -14,15 +14,16 @@ A mobile-first home workout calendar. Open it for three exercises on training da
 
 Tap **Mobility** beside Equipment to open a five-minute routine. Tap any of the five exercises to expand its instructions. Close with the × button, Escape or a downward swipe from the heading on mobile.
 
-Mobility follows the selected date in Workout and today’s local date in Challenge. The weekly schedule in `mobility.js` covers upper body on Monday and Thursday, lower body on Tuesday and Friday, and spine and posterior chain on Wednesday and Saturday. On Sunday the button opens a rest message. The challenge still calls for 6,000 steps on Wednesday and Sunday.
+Mobility follows the selected date in Workout and today’s local date in Challenge. The weekly schedule in `mobility.js` covers upper body on Monday and Thursday, lower body on Tuesday and Friday, and spine and posterior chain on Wednesday and Saturday. On Sunday the button opens a rest message.
 
 ## New Year’s Challenge
 
 [Open today’s challenge](https://workout.coolship.dev/#challenge). The challenge is a separate workout. It follows the device’s local date even when the regular calendar is showing another day. Before 1 January 2027, it previews Day 1. The count resets each January and includes leap days.
 
 - Each training date targets its day number in the year. One repetition, one second held or one easy step or tap counts as one. Alternate sides on one-sided moves and count each side once. All quantities are daily totals, so you can break them into smaller sets.
-- Strength work rotates across the week. Each of three strength exercises gets at most 20 counts. The rest goes to easy movement. For example, 1 March 2027 is Day 60 with 20 push-ups, 20 squats and 20 crunches.
-- Wednesday and Sunday replace reps with 6,000 steps including everyday walking. Resume at the next calendar day’s number without catching up on skipped reps.
+- January 1–20 are push-ups only, including Wednesdays and Sundays. Start with one push-up and add one each day through 20 push-ups on January 20.
+- From January 21, the regular rotation follows the original calendar dates. Each of three strength exercises gets at most 20 counts. The rest goes to easy movement. For example, 1 March 2027 is Day 60 with 20 push-ups, 20 squats and 20 crunches.
+- From January 21, Wednesday and Sunday replace reps with 6,000 steps including everyday walking. Resume at the next calendar day’s number without catching up on skipped reps.
 - On Thursdays you can swap a dead hang for a floor hold. The high plank has an optional feet-supported planche lean for experienced participants. The challenge only uses the pull-up bar preference. It records no progress.
 - These targets are rules for the game, not personalized training recommendations. Reduce volume or rest when needed. Stop for pain. Avoid adding the challenge on top of a demanding workout for the same muscles.
 

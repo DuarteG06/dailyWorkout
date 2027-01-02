@@ -85,6 +85,11 @@ function challengeFor(localDate, hasBar, swaps = new Set()) {
   const number = date - jan1 + 1;
   const days = Date.UTC(year + 1, 0, 1) / DAY - jan1;
   const info = {date, year, number, days, preview:localDate < challengeStart};
+  // The first 20 calendar days include Wednesdays and Sundays.
+  if (number <= 20) {
+    return {...info, focus:"Chest & triceps", strength:[{...supportedPush, count:number}], easy:[]};
+  }
+
   const cycle = indexOfDay(date);
   const weekday = cycle % 7;
   const plan = challengeWeeks[Math.floor(cycle / 7)][weekday];
